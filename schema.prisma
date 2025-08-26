@@ -1,0 +1,129 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relacionamentos
+  projects  Project[]
+  apiKeys   ApiKey[]
+  workspace Workspace?
+
+  @@map("users")
+}
+
+model Workspace {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  settings    Json?    // Configurações personalizadas do workspace
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relacionamentos
+  userId   String @unique
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projects Project[]
+
+  @@map("workspaces")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  command     String   // Comando original usado para gerar o projeto
+  structure   Json     // Estrutura completa do projeto (frontend, backend, database)
+  metadata    Json?    // Metadados adicionais (provider usado, tokens, etc.)
+  deployUrl   String?  // URL de deploy se disponível
+  status      String   @default("draft") // draft, deployed, archived
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relacionamentos
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  versions    ProjectVersion[]
+
+  @@map("projects")
+}
+
+model ProjectVersion {
+  id        String   @id @default(cuid())
+  version   Int      @default(1)
+  structure Json     // Estrutura do projeto nesta versão
+  changes   String?  // Descrição das mudanças
+  createdAt DateTime @default(now())
+
+  // Relacionamentos
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, version])
+  @@map("project_versions")
+}
+
+model ApiKey {
+  id        String   @id @default(cuid())
+  provider  String   // openai, groq, openrouter, gemini
+  keyName   String   // Nome amigável para a chave
+  keyValue  String   // Valor da chave (criptografado)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relacionamentos
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider, keyName])
+  @@map("api_keys")
+}
+
+model AiProviderMetrics {
+  id              String   @id @default(cuid())
+  provider        String   // Nome do provider
+  totalRequests   Int      @default(0)
+  successRequests Int      @default(0)
+  failedRequests  Int      @default(0)
+  avgResponseTime Float    @default(0)
+  lastUsed        DateTime?
+  isHealthy       Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([provider])
+  @@map("ai_provider_metrics")
+}
+
+model RequestLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  provider     String
+  model        String?
+  promptTokens Int?
+  responseTokens Int?
+  totalTokens  Int?
+  responseTime Float?
+  success      Boolean
+  errorMessage String?
+  createdAt    DateTime @default(now())
+
+  @@map("request_logs")
+}

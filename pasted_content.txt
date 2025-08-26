@@ -1,0 +1,132 @@
+🎯 Objetivo
+
+Criar uma plataforma no-code/AI-first que permita qualquer pessoa desenvolver webapps, sites e aplicativos apenas com comandos em linguagem natural (texto ou voz). O usuário descreve o que quer, e a IA gera automaticamente frontend, backend, banco de dados e deploy, no estilo Replit + Lovable + Base44, mas mais simples, direto e automatizado.
+
+⚙️ Funcionalidades Principais
+🔹 1. Criação via Comando Único
+
+O usuário digita ou fala um comando como:
+
+“Crie um site de e-commerce com carrinho e checkout”
+
+“Monte um aplicativo de controle financeiro com gráficos”
+
+“Gere um webapp para gerenciar tarefas com login social”
+
+A IA gera:
+
+Estrutura do projeto (pastas, arquivos, dependências).
+
+Código pronto para frontend e backend.
+
+Banco de dados (com migrations automáticas).
+
+Deploy imediato (com link público).
+
+🔹 2. Linguagem Base
+
+Node.js + TypeScript para backend.
+
+React + Tailwind para frontend (igual Lovable).
+
+Supabase / Postgres para banco de dados (igual Replit DB + Base44).
+
+n8n/Flows internos para automações low-code (integrações com APIs).
+
+🔹 3. Edição Inteligente
+
+O usuário pode pedir alterações sem programar, ex:
+
+“Troque o layout para dark mode.”
+
+“Adicione autenticação com Google.”
+
+“Inclua exportação em PDF.”
+
+A IA entende o projeto e aplica mudanças incrementais no código já existente.
+
+🔹 4. Deploy Automático
+
+Cada projeto já tem URL pública instantânea (como Replit).
+
+Opção de exportar o código em ZIP ou conectar com GitHub.
+
+Suporte a deploy em Vercel, Netlify e Cloudflare Pages.
+
+🔹 5. Colaboração
+
+Usuários podem compartilhar o projeto em tempo real (igual Google Docs).
+
+IA integrada sugere melhorias, detecta erros e ajuda a corrigir.
+
+🔹 6. Extensões & Plugins
+
+Marketplace para extensões, ex:
+
+Templates prontos (loja virtual, dashboard, CRM, blog, etc).
+
+Integrações (Stripe, WhatsApp, Zapier, OpenAI, etc).
+
+Widgets de design (gráficos, tabelas, calendários, etc).
+
+🔹 7. Assistente IA Avançado
+
+IA que entende objetivos de negócio, não só código.
+
+Exemplo:
+
+“Quero um sistema de agendamento para salão de beleza.”
+
+A IA gera: cadastro de clientes, agenda de horários, notificações por WhatsApp, relatórios de clientes.
+
+🏗️ Arquitetura Técnica
+
+Frontend: React + Tailwind (com live preview).
+
+Backend: Node.js + Express ou Remix.
+
+Banco: Supabase (com tabelas geradas automaticamente pela IA).
+
+Infraestrutura: Cloudflare + Vercel (deploy rápido).
+
+Editor: Online, baseado em Monaco Editor (o mesmo do VSCode/Replit).
+
+IA: Modelos GPT (para gerar código) + verificação automática de erros.
+
+Controle de Versão: Git interno (branch automática a cada mudança).
+
+💡 Diferenciais em relação ao Lovable / Base44 / Replit
+
+Totalmente IA-first → não precisa saber programar.
+
+Deploy instantâneo → link pronto a cada mudança.
+
+Banco de dados autogerado → sem precisar modelar manualmente.
+
+Automação embutida (n8n style) → conectar com APIs sem código.
+
+Multi-plataforma → gera webapps, sites, apps mobile (PWA).
+
+Prompt único → descreve o que quer e pronto, sem telas complicadas.
+
+🚀 Fluxo do Usuário
+
+Usuário entra na plataforma.
+
+Digita: “Quero um app de finanças pessoais com login e gráficos.”
+
+IA gera:
+
+Login com Supabase.
+
+Dashboard com gráficos (Recharts).
+
+CRUD de despesas/receitas.
+
+Deploy automático em domínio temporário.
+
+Usuário ajusta via chat: “Troque para dark mode e adicione exportação em PDF.”
+
+IA altera instantaneamente.
+
+Usuário compartilha link com amigos ou exporta o código.

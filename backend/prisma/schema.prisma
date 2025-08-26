@@ -1,0 +1,47 @@
+generator client {
+provider = "prisma-client-js"
+}
+datasource db {
+provider = "postgresql"
+url      = env("DATABASE_URL")
+}
+model User {
+id        String    @id @default(cuid())
+email     String    @unique
+name      String?
+password  String
+createdAt DateTime  @default(now())
+updatedAt DateTime  @updatedAt
+projects  Project[]
+apiKeys   ApiKey[]
+metrics   Metric[]
+}
+model Project {
+id          String   @id @default(cuid())
+name        String
+description String?
+code        Json
+userId      String
+user        User     @relation(fields: [userId], references: [id])
+createdAt   DateTime @default(now())
+updatedAt   DateTime @updatedAt
+}
+model ApiKey {
+id        String   @id @default(cuid())
+provider  String
+key       String
+userId    String
+user      User     @relation(fields: [userId], references: [id])
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
+}
+model Metric {
+id           String   @id @default(cuid())
+provider     String
+responseTime Int
+success      Boolean
+tokensUsed   Int
+userId       String
+user         User     @relation(fields: [userId], references: [id])
+createdAt    DateTime @default(now())
+}
